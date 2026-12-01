@@ -1037,6 +1037,11 @@ static void CalcAnimation( const CStudioHdr *pStudioHdr,	Vector *pos, Quaternion
 	pStudioHdr->m_nPerfAnimationLayers++;
 #endif
 
+	if ( !IsFinite( cycle ) )
+		cycle = 0.0f;
+
+	cycle = clamp( cycle, 0.0f, 1.0f );
+
 	virtualmodel_t *pVModel = pStudioHdr->GetVirtualModel();
 
 	if (pVModel)
