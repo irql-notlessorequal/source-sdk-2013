@@ -266,7 +266,7 @@ void BuildBoneChain(
 //-----------------------------------------------------------------------------
 void ExtractAnimValue( int frame, mstudioanimvalue_t *panimvalue, float scale, float &v1, float &v2 )
 {
-	if ( !panimvalue )
+	if ( !panimvalue || frame < 0 )
 	{
 		v1 = v2 = 0;
 		return;
@@ -338,7 +338,7 @@ void ExtractAnimValue( int frame, mstudioanimvalue_t *panimvalue, float scale, f
 
 void ExtractAnimValue( int frame, mstudioanimvalue_t *panimvalue, float scale, float &v1 )
 {
-	if ( !panimvalue )
+	if ( !panimvalue || frame < 0 )
 	{
 		v1 = 0;
 		return;
