@@ -878,6 +878,23 @@ static void CalcZeroframeData( const CStudioHdr *pStudioHdr, const studiohdr_t *
 
 
 
+static float CalcAnimationFrame( float cycle, int numframes, int &iFrame, float &s )
+{
+	int lastFrame = numframes > 1 ? numframes - 1 : 0;
+	float fFrame = cycle * lastFrame;
+
+	if ( fFrame >= (float)lastFrame )
+	{
+		iFrame = lastFrame;
+		s = 0.0f;
+		return (float)lastFrame;
+	}
+
+	iFrame = (int)fFrame;
+	s = fFrame - iFrame;
+	return fFrame;
+}
+
 //-----------------------------------------------------------------------------
 // Purpose: Find and decode a sub-frame of animation, remapping the skeleton bone indexes
 //-----------------------------------------------------------------------------
@@ -912,10 +929,7 @@ static void CalcVirtualAnimation( virtualmodel_t *pVModel, const CStudioHdr *pSt
 	int					iFrame;
 	float				s;
 
-	float fFrame = cycle * (animdesc.numframes - 1);
-
-	iFrame = (int)fFrame;
-	s = (fFrame - iFrame);
+	float fFrame = CalcAnimationFrame( cycle, animdesc.numframes, iFrame, s );
 
 	int iLocalFrame = iFrame;
 	float flStall;
@@ -1058,10 +1072,7 @@ static void CalcAnimation( const CStudioHdr *pStudioHdr,	Vector *pos, Quaternion
 	int					iFrame;
 	float				s;
 
-	float fFrame = cycle * (animdesc.numframes - 1);
-
-	iFrame = (int)fFrame;
-	s = (fFrame - iFrame);
+	float fFrame = CalcAnimationFrame( cycle, animdesc.numframes, iFrame, s );
 
 	int iLocalFrame = iFrame;
 	float flStall;
